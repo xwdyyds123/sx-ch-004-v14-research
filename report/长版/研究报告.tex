@@ -1,0 +1,149 @@
+% !TEX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage[UTF8,fontset=none]{ctex}
+\usepackage[top=24mm,bottom=23mm,left=22mm,right=22mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,booktabs,array,tabularx,graphicx,fancyhdr}
+\usepackage{refcount}
+\usepackage{hyperref}
+\setCJKmainfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+\setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+\setCJKmonofont{Microsoft YaHei}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\definecolor{ink}{HTML}{142F48}
+\definecolor{teal}{HTML}{007769}
+\definecolor{red}{HTML}{AB432D}
+\definecolor{slate}{HTML}{536B7D}
+\definecolor{mist}{HTML}{EDF4F5}
+\definecolor{body}{HTML}{213747}
+\hypersetup{unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={基于公开经典策略池的跨资产策略筛选与动态组合研究},pdfsubject={SX-CH-004 研究报告 · 专题研究长版}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\bfseries\color{ink}SX-CH-004\quad\color{slate}跨市场量化研究}
+\fancyhead[R]{\small\color{slate}\chapname}
+\fancyfoot[L]{\footnotesize\color{slate}研究报告\quad 2026.12.17\qquad\textcolor{teal}{\hyperlink{page.3}{上篇目录}\qquad\hyperlink{page.4}{下篇目录}}}
+\fancyfoot[R]{\small\bfseries\color{ink}\thepage\enspace / \enspace\hyperlink{page.\getpagerefnumber{end}}{\pageref*{end}}}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength\parindent{0pt}
+\setlength\parskip{7pt}
+\linespread{1.33}
+\setlength\emergencystretch{2em}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\newcommand{\head}[3]{\clearpage\pdfbookmark[1]{#1 · #2}{s#1}
+{\color{teal}\small\bfseries #1\enspace / \enspace #2\par}
+{\fontsize{19}{26}\selectfont\bfseries\color{ink}#3\par}\vspace{1mm}}
+\newcommand{\sub}[1]{\par\vspace{1.7mm}{\color{ink}\fontsize{13}{17}\selectfont\bfseries #1\par}\nopagebreak}
+\newcommand{\note}[1]{\par{\small\color{slate}#1\par}}
+\newcommand{\src}[1]{\par\vfill{\color{slate}\hrule height .4pt\relax}\vspace{1mm}{\footnotesize\color{slate}依据\quad #1\par}}
+\newcommand{\call}[2]{\par\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{teal}\bfseries #1\quad\mdseries\color{body}#2}}\par\endgroup}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{figs/#1.pdf}\par}
+\newenvironment{tbl}[1]{\par\begingroup\small\renewcommand{\arraystretch}{1.29}\setlength\tabcolsep{4pt}\arrayrulecolor{slate!50}\rowcolors{2}{mist}{white}\tabularx{\linewidth}{#1}\toprule}{\bottomrule\endtabularx\par\endgroup}
+\newcommand{\lnk}[2]{\hyperlink{page.#1}{\textbf{#1}\quad #2}}
+\newcommand{\nn}[1]{\textcolor{red}{#1}}
+\newcommand{\pos}[1]{\textcolor{teal}{\bfseries#1}}
+
+\newcommand{\chapname}{历史模拟\quad / \quad 待前瞻}
+\newcommand{\unit}[3]{\clearpage\renewcommand{\chapname}{#2}\pdfbookmark[1]{#1 #2}{c#1}\label{c#1}\def\chapnum{#1}}
+\newcommand{\leaf}[2]{\clearpage\pdfbookmark[2]{#1 #2}{p#1}\label{p#1}
+{\color{teal}\bfseries\small \ifnum\chapnum=16 附录\else #1\fi\quad / \quad \chapname\par}
+{\color{ink}\bfseries\fontsize{19}{27}\selectfont#2\par}\vspace{1mm}}
+\newcommand{\ind}[3]{\noindent{\large\color{ink}\bfseries\hyperlink{page.\getpagerefnumber{c#1}}{\color{ink}\ifnum#1=16 附录\else #1\fi\quad #2}}\hfill\textcolor{teal}{\bfseries\hyperlink{page.\getpagerefnumber{c#1}}{\pageref*{c#1}}}\par
+{\small\raggedright\color{slate}#3\par}\vspace{6mm}}
+\newcommand{\evidref}[1]{\src{#1}}
+\makeatletter\let\rowinput\@@input\makeatother
+\begin{document}
+\color{body}
+\thispagestyle{empty}
+\pdfbookmark[1]{封面}{cover}
+{\color{teal}\bfseries SX-CH-004\quad\textbar\quad 公开经典策略池稳健高夏普 Alpha 挖掘 \hfill 量化研究报告\quad /\quad 原版 V14\par}
+{\color{teal}\rule{\linewidth}{1pt}\par}
+\vspace{8mm}
+{\linespread{1}\fontsize{26}{36}\selectfont\color{ink}\bfseries 基于公开经典策略池的\par\noindent 跨资产策略筛选与动态组合研究\par}
+\vspace{2mm}
+{\large\color{slate}美国 ETF 与加密货币永续合约的实证分析\par}
+\vspace{12mm}
+\fig{capital}
+\note{美元净权益\quad 2023 年 12 月至 2026 年 11 月\quad 初始资金 10,000 美元}
+\vspace{5mm}
+\begin{tbl}{>{\raggedright\arraybackslash}Xrrrr}
+历史模拟 & 年化净收益 & 净 Sharpe & 事件回撤 & 盈利月数\\
+原版 V14 & 10.65\% & 1.7267 & 4.59\% & 28 / 36\\
+\end{tbl}
+\vspace{5mm}
+{\large\bfseries\color{ink}研究判断\par}
+在相同成本与账户约束下，逐月筛选优于全池等权。但将永续反转信号的五日更新起点推迟一天，组合净 Sharpe 从 1.7267 降至 0.292。原路径值得保留用于前瞻检验，现有证据不足以把它视为稳定可复制的预期收益。
+\vfill
+{\color{slate}\rule{\linewidth}{.5pt}\par}
+\textbf{历史时序样本外验证}\quad / \quad 已接触历史，待前瞻 \hfill 2026 年 12 月 17 日
+
+\clearpage
+\pdfbookmark[1]{摘要}{abstract}
+{\color{teal}\bfseries 研究摘要\par}
+{\color{ink}\bfseries\fontsize{21}{30}\selectfont 选择规则创造了多少价值？\par}
+本研究考察一项可实施的投资决策。面对同一组公开交易规则，投资者应当每月选出少数配置，还是直接等权配置整个策略池？研究还比较了决策更简单的固定对照，以检查筛选优势是否经得住替代方案的挑战。
+
+\sub{方法}
+六只美国上市 ETF 与两个加密货币永续合约分属两个独立账户。四个策略家族共 20 个配置，每月使用此前 24 个月的交易结果评分，采用两月确认和弱信号裁剪。组合层混合等权与活跃日逆波动权重，在两个永续合约上叠加五日更新的短期反转信号。换月保留仓位、成本和交收状态。
+
+\begin{tbl}{>{\raggedright\arraybackslash}Xrrrr}
+36 个月历史模拟 & 年化净收益 & 净 Sharpe & 日末回撤 & 累计收益\\
+候选组合 & 10.65\% & 1.7267 & 4.00\% & 35.50\%\\
+全池等权，保留反转 & 8.29\% & 1.504 & 4.08\% & 27.01\%\\
+逐月强基线 & 3.37\% & 0.593 & 8.18\% & 10.47\%\\
+风险平价 & 5.95\% & 1.208 & 3.67\% & 18.96\%\\
+\end{tbl}
+\note{本表统一采用日末回撤。按可观察估值事件，候选组合最大回撤为 4.59\%，对应 Calmar 为 2.3205。}
+
+\sub{支持筛选的证据}
+主组合有 28 个盈利月。与交易前选定的逐月强基线比较，净 Sharpe 增加 1.133，年化平均日收益差的单侧 95\% 下限为 +1.036 个百分点。三项核心消融中，取消筛选的对照通过 Holm 校正。相对风险平价的同一收益差下限略低于零，仍缺乏稳定领先的统计证据。
+
+\sub{影响应用判断的三个限制}
+五种反转起算日的 Sharpe 中位数仅为 0.547。已恢复的 834 条非常数历史曲线按原列数计算的修正夏普比率为 0.541。资金扩大到 10 万美元后，最后一个交易时段未能完全卖出商品 ETF。这三个问题分别涉及时间选择、研究自由度和实际变现能力。
+
+\call{当前建议}{保留原始候选及其不利检验，完成登记、数据核对与独立复现后，按固定时钟开展前瞻模拟。本文不构成实盘建议，也不代表主办方认证。}
+\src{封面与摘要取自主档净值、配对检验及新增起算日对照。详细出处见附录 J。}
+
+\clearpage\pdfbookmark[1]{目录 1}{dir1}
+{\large\color{teal}\bfseries 阅读导航 / 上篇\par}
+{\fontsize{21}{28}\selectfont\bfseries\color{ink}从公开规则到历史净收益\par}\vspace{3mm}
+\ind{01}{研究背景与研究框架}{\mbox{\hyperlink{page.\getpagerefnumber{p01.1}}{\color{slate}研究假设}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p01.2}}{\color{slate}验证窗口}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p01.3}}{\color{slate}判断顺序}}}
+\ind{02}{研究市场与数据工程}{\mbox{\hyperlink{page.\getpagerefnumber{p02.1}}{\color{slate}资产与账户}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p02.2}}{\color{slate}价格口径}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p02.3}}{\color{slate}交易时钟}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p02.4}}{\color{slate}价格异常}}}
+\ind{03}{公开经典策略池构建}{\mbox{\hyperlink{page.\getpagerefnumber{p03.1}}{\color{slate}配置总表}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p03.2}}{\color{slate}时间序列动量}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p03.3}}{\color{slate}短期反转}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p03.4}}{\color{slate}相对强弱}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p03.5}}{\color{slate}月界效应}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p03.6}}{\color{slate}家族互补性}}}
+\ind{04}{Alpha 因子挖掘与实证研究}{\mbox{\hyperlink{page.\getpagerefnumber{p04.1}}{\color{slate}因子库}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p04.2}}{\color{slate}标签成熟}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p04.3}}{\color{slate}方向与稳定性}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p04.4}}{\color{slate}预测期限}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p04.5}}{\color{slate}冗余检验}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p04.6}}{\color{slate}组合叠加}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p04.7}}{\color{slate}R12}}}
+\ind{05}{动态策略筛选与组合构建}{\mbox{\hyperlink{page.\getpagerefnumber{p05.1}}{\color{slate}月度评分}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p05.2}}{\color{slate}入选变化}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p05.3}}{\color{slate}权重合成}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p05.4}}{\color{slate}案例一·赢家落选}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p05.5}}{\color{slate}案例二·零成交}}}
+\ind{06}{风险管理与交易执行}{\mbox{\hyperlink{page.\getpagerefnumber{p06.1}}{\color{slate}账户时序}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p06.2}}{\color{slate}波动预测}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p06.3}}{\color{slate}敞口约束}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p06.4}}{\color{slate}交易与持仓费用}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p06.5}}{\color{slate}停机与恢复}}}
+\ind{07}{历史回测与投资绩效}{\mbox{\hyperlink{page.\getpagerefnumber{p07.1}}{\color{slate}六项结果}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p07.2}}{\color{slate}年度与月度}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p07.3}}{\color{slate}回撤与连亏}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p07.4}}{\color{slate}资产贡献}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p07.5}}{\color{slate}永续多空}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p07.6}}{\color{slate}市场状态}}}
+\ind{08}{强基线比较与净增量验证}{\mbox{\hyperlink{page.\getpagerefnumber{p08.1}}{\color{slate}构建强基线}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p08.2}}{\color{slate}固定对照}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p08.3}}{\color{slate}差额来源}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p08.4}}{\color{slate}市场暴露}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p08.5}}{\color{slate}配对检验}}}
+
+\clearpage\pdfbookmark[1]{目录 9}{dir9}
+{\large\color{teal}\bfseries 阅读导航 / 下篇\par}
+{\fontsize{21}{28}\selectfont\bfseries\color{ink}从增量检验到运行决策\par}\vspace{3mm}
+\ind{09}{核心机制消融实验}{\mbox{\hyperlink{page.\getpagerefnumber{p09.1}}{\color{slate}三项对照}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p09.2}}{\color{slate}多重校正}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p09.3}}{\color{slate}市场状态}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p09.4}}{\color{slate}移除反转}}}
+\ind{10}{过拟合风险与统计可靠性}{\mbox{\hyperlink{page.\getpagerefnumber{p10.1}}{\color{slate}搜索台账}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p10.2}}{\color{slate}试验数敏感性}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p10.3}}{\color{slate}DSR复算}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p10.4}}{\color{slate}随机校准}}}
+\ind{11}{稳健性与反事实验证}{\mbox{\hyperlink{page.\getpagerefnumber{p11.1}}{\color{slate}参数邻域}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p11.2}}{\color{slate}起算日偏移}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p11.3}}{\color{slate}盈利集中区间}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p11.4}}{\color{slate}取消黄金与更换资产池}}}
+\ind{12}{交易容量与应用边界}{\mbox{\hyperlink{page.\getpagerefnumber{p12.1}}{\color{slate}延迟与容量}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p12.2}}{\color{slate}多档成本压力}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p12.3}}{\color{slate}期末资金与退出}}}
+\ind{13}{工程实现与独立复现}{\mbox{\hyperlink{page.\getpagerefnumber{p13.1}}{\color{slate}本机验证}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p13.2}}{\color{slate}逐笔对账与独立复现}}}
+\ind{14}{模拟运行与失效管理}{\mbox{\hyperlink{page.\getpagerefnumber{p14.1}}{\color{slate}事前决策与订单回报}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p14.2}}{\color{slate}停机、恢复与前瞻}}}
+\ind{15}{研究结论与局限性}{\mbox{\hyperlink{page.\getpagerefnumber{p15.1}}{\color{slate}五个研究判断}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p15.2}}{\color{slate}A级认证缺口}}}
+\ind{16}{参考文献与证据索引}{\mbox{\hyperlink{page.\getpagerefnumber{p16.1}}{\color{slate}A·文献}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p16.2}}{\color{slate}B·参数}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p16.3}}{\color{slate}C·因子}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p16.9}}{\color{slate}D·台账}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p16.10}}{\color{slate}E·配置}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p16.12}}{\color{slate}F·收益}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p16.15}}{\color{slate}G·数据}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p16.16}}{\color{slate}H·扰动}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p16.18}}{\color{slate}I·AI}}\hspace{1.35em}\mbox{\hyperlink{page.\getpagerefnumber{p16.19}}{\color{slate}J·索引}}}
+\input{chapters/01.tex}
+\input{chapters/02.tex}
+\input{chapters/03.tex}
+\input{chapters/04.tex}
+\input{chapters/05.tex}
+\input{chapters/06.tex}
+\input{chapters/07.tex}
+\input{chapters/08.tex}
+\input{chapters/09.tex}
+\input{chapters/10.tex}
+\input{chapters/11.tex}
+\input{chapters/12.tex}
+\input{chapters/13.tex}
+\input{chapters/14.tex}
+\input{chapters/15.tex}
+\input{chapters/16.tex}
+\label{end}
+\end{document}

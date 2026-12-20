@@ -1,0 +1,17 @@
+test_inputs_and_outputs (test_v14.V14Checks.test_inputs_and_outputs) ... ok
+test_scenario_baselines_and_timing (test_v14.V14Checks.test_scenario_baselines_and_timing) ... ok
+test_switch_off_state_restores_original_targets (test_v14.V14Checks.test_switch_off_state_restores_original_targets) ... ok
+test_three_distinct_controls_and_direction (test_v14.V14Checks.test_three_distinct_controls_and_direction) ... ok
+test_halt_and_gradual_recovery_in_kernel (v14.test_recovery.V14RecoveryTests.test_halt_and_gradual_recovery_in_kernel) ... ok
+test_kernel_halt_recovery_sequence (v14.test_recovery.V14RecoveryTests.test_kernel_halt_recovery_sequence) ... ok
+test_kernel_is_deterministic (v14.test_recovery.V14RecoveryTests.test_kernel_is_deterministic) ... ok
+test_missing_price_day_is_skipped (v14.test_recovery.V14RecoveryTests.test_missing_price_day_is_skipped) ... ok
+test_no_lookahead_future_perturbation (v14.test_recovery.V14RecoveryTests.test_no_lookahead_future_perturbation) ... ok
+test_zero_target_no_trading (v14.test_recovery.V14RecoveryTests.test_zero_target_no_trading) ... ok
+test_orders (v14.test_delivery.Delivery.test_orders) ... ok
+test_trials (v14.test_delivery.Delivery.test_trials) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 8.993s
+
+OK

@@ -1,0 +1,8 @@
+{
+  "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/eff0dac55d843b3b83caec819efa213021a3e3e5/data/stocks/1m/G/GLD.parquet",
+  "revision": "eff0dac55d843b3b83caec819efa213021a3e3e5",
+  "utc": "2026-12-17T17:58:55.311261+00:00",
+  "sha256": "a6d301f4b8ebb9aa5a8531a8e4f5704868b0ea379d9b7492a622d20178ea46a8",
+  "bytes": 15309352,
+  "scope": "internal research only; origin and further rights unverified"
+}

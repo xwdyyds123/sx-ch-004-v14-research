@@ -1,0 +1,11 @@
+{
+  "official_eligible": false,
+  "early_closes": 10,
+  "unresolved": 25,
+  "missing": [
+    "ETF open auction volume",
+    "historical spreads and price impact",
+    "licences and account permissions",
+    "official F0 and independent review"
+  ]
+}

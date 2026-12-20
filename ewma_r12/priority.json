@@ -1,0 +1,20 @@
+{
+  "priority": "V14-EWMA-14d-half-R12",
+  "full_comparison": "V14-EWMA-14d-fixed-R12",
+  "selected_by": "user after historical review",
+  "registration": "local only",
+  "parent": "06f913c",
+  "prior_run": "runs/ewma-r12-20261216T200622996115Z",
+  "prior_path": "half",
+  "perp_parent": 0.5,
+  "r12_coefficient": 0.25,
+  "hashes": {
+    "ewma_r12/half.py": "6c3c57bcbffb54c6b0785486d532bf8236499fd779bd53dcbf6964498290fa66",
+    "ewma_r12/__main__.py": "b1a41095530005e17ba8c0a7bb8ac70155262a92f95651f9b40abef986d491d5",
+    "ewma_r12/half_reference.csv": "fb177651b4893b572be28cb53601bbe49d8b83f84a7d39a81de31e1d97f1620b",
+    "ewma_r12/freeze.json": "3a503a65c0230c26ef15ede5e06e3479e4a5a9e4af22e35c8dcaf25a99446c22",
+    "ewma_r12/policy.py": "9398161e654c3307680d85cd6a22c8f5002a61dfd6185642338a660c94fc1979",
+    "ewma_r12/run.py": "3cc9d7812192e397e01091f831c9b822becca3d3d0966f3bb2468642991435c6",
+    "ewma_r12/context.py": "d52d059142d060eb09fda3d659fb72872e8028e88120916035060877e6746ba4"
+  }
+}

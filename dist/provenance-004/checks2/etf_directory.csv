@@ -1,0 +1,23 @@
+asset,group,source,venue_snapshot,currency,reported_first_trade,first_observed,last_observed,required_from,missing_dates,first_trade_verified,termination,historical_permissions
+EEM,legacy,EEM-daily.json.gz,NYSEArca,USD,2003-04-14 13:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2021-12-01 00:00:00+00:00,0,False,unverified,unknown
+EFA,legacy,EFA-daily.json.gz,NYSEArca,USD,2001-08-27 13:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2021-12-01 00:00:00+00:00,0,False,unverified,unknown
+EMB,migration,evidence/v5-EMB-daily.json,NasdaqGM,USD,2007-12-19 14:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2023-12-01 00:00:00+00:00,0,False,unverified,unknown
+IWM,migration,evidence/v5-IWM-daily.json,NYSEArca,USD,2000-05-26 13:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2023-12-01 00:00:00+00:00,0,False,unverified,unknown
+IXC,migration,evidence/v5-IXC-daily.json,NYSEArca,USD,2001-11-26 14:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2023-12-01 00:00:00+00:00,0,False,unverified,unknown
+IYR,migration,evidence/v5-IYR-daily.json,NYSEArca,USD,2000-06-19 13:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2023-12-01 00:00:00+00:00,0,False,unverified,unknown
+GLD,main,GLD-daily.json.gz,NYSEArca,USD,2004-11-18 14:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2021-12-01 00:00:00+00:00,0,False,unverified,unknown
+HYG,legacy,HYG-daily.json.gz,NYSEArca,USD,2007-04-11 13:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2021-12-01 00:00:00+00:00,0,False,unverified,unknown
+IEF,main,IEF-daily.json.gz,NasdaqGM,USD,2002-07-30 13:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2021-12-01 00:00:00+00:00,0,False,unverified,unknown
+LQD,main,LQD-daily.json.gz,NYSEArca,USD,2002-07-30 13:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2021-12-01 00:00:00+00:00,0,False,unverified,unknown
+PDBC,main,PDBC-daily.json.gz,NasdaqGM,USD,2014-11-07 14:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2021-12-01 00:00:00+00:00,0,False,unverified,unknown
+SLV,legacy,SLV-daily.json.gz,NYSEArca,USD,2006-04-28 13:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2021-12-01 00:00:00+00:00,0,False,unverified,unknown
+SPY,main,SPY-daily.json.gz,NYSEArca,USD,1993-01-29 14:30:00+00:00,1999-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2021-12-01 00:00:00+00:00,0,False,unverified,unknown
+TIP,main,TIP-daily.json.gz,NYSEArca,USD,2003-12-05 14:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2021-12-01 00:00:00+00:00,0,False,unverified,unknown
+TLT,legacy,TLT-daily.json.gz,NasdaqGM,USD,2002-07-30 13:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2021-12-01 00:00:00+00:00,0,False,unverified,unknown
+AGG,migration,v3/AGG-daily.json.gz,NYSEArca,USD,2003-09-29 13:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2023-12-01 00:00:00+00:00,0,False,unverified,unknown
+DBC,migration,v3/DBC-daily.json.gz,NYSEArca,USD,2006-02-06 14:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2023-12-01 00:00:00+00:00,0,False,unverified,unknown
+EWJ,migration,v3/EWJ-daily.json.gz,NYSEArca,USD,1996-03-18 14:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2023-12-01 00:00:00+00:00,0,False,unverified,unknown
+XLU,migration,v3/XLU-daily.json.gz,NYSEArca,USD,1998-12-22 14:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2023-12-01 00:00:00+00:00,0,False,unverified,unknown
+XLV,migration,v3/XLV-daily.json.gz,NYSEArca,USD,1998-12-22 14:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2023-12-01 00:00:00+00:00,0,False,unverified,unknown
+VNQ,legacy,VNQ-daily.json.gz,NYSEArca,USD,2004-09-29 13:30:00+00:00,2021-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2021-12-01 00:00:00+00:00,0,False,unverified,unknown
+XLE,legacy,XLE-daily.json.gz,NYSEArca,USD,1998-12-22 14:30:00+00:00,1999-01-04 00:00:00+00:00,2026-11-30 00:00:00+00:00,2021-12-01 00:00:00+00:00,0,False,unverified,unknown

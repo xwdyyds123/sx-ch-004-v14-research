@@ -1,0 +1,1 @@
+{"acquired": "2026-12-15T17:00:59.619084+00:00", "sha256": "dd36ccaa75dfb99ad78a7da354971c8375eff9493523135d6b26b2c933dc8321", "url": "https://api-pub.bitfinex.com/v2/candles/trade:1D:tUSTUSD/hist?start=1601510400000&end=1796083199999&limit=5000&sort=1"}

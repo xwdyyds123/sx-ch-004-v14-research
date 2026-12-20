@@ -1,0 +1,47 @@
+{
+  "current_batch": {
+    "T": 1096,
+    "sr_daily": 0.09055270337541065,
+    "sr_annualized": 1.7300069688695516,
+    "skew": 0.5032228432165469,
+    "kurtosis_raw": 18.895146943337743,
+    "trial_count_raw": 13,
+    "trial_sharpe_variance_daily": 0.0008260308303445,
+    "sr0_raw": 0.04895508719470937,
+    "dsr_raw": 0.916614391279913,
+    "effective_trials": 3.220629187761149,
+    "sr0_effective": 0.0259877924638902,
+    "dsr_effective": 0.9840658107609548
+  },
+  "historical_recovered": {
+    "all_nonconstant": {
+      "T": 1096,
+      "sr_daily": 0.09055270337541012,
+      "sr_annualized": 1.7300069688695414,
+      "skew": 0.5032228432165589,
+      "kurtosis_raw": 18.895146943337927,
+      "trial_count_raw": 834,
+      "trial_sharpe_variance_daily": 0.0007430842356786095,
+      "sr0_raw": 0.0873162126130941,
+      "dsr_raw": 0.5428343565474297,
+      "effective_trials": 2.509355763551517,
+      "sr0_effective": 0.01950322578144111,
+      "dsr_effective": 0.9909017854055864
+    },
+    "distinct_paths": {
+      "T": 1096,
+      "sr_daily": 0.09055270337541012,
+      "sr_annualized": 1.7300069688695414,
+      "skew": 0.5032228432165589,
+      "kurtosis_raw": 18.895146943337927,
+      "trial_count_raw": 621,
+      "trial_sharpe_variance_daily": 0.0006109026695052921,
+      "sr0_raw": 0.0770434512572609,
+      "dsr_raw": 0.6732952832290946,
+      "effective_trials": 2.051686365985905,
+      "sr0_effective": 0.013427032715168383,
+      "dsr_effective": 0.9948197866348153
+    }
+  },
+  "note": "historical_recovered is sensitivity from recovered same-window curves; not a complete trial log (missing versions, manual selections, failed/aborted trials)"
+}

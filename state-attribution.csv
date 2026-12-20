@@ -1,0 +1,5 @@
+vol_state,trend_state,days,mean_daily,annualized_mean,win_rate
+low,down,318,-0.000143582,-0.0524075,0.474843
+low,up,677,0.00030733,0.112175,0.57164
+high,down,45,-0.000355394,-0.129719,0.533333
+high,up,56,-0.000138599,-0.0505888,0.464286

@@ -1,0 +1,21 @@
+{
+  "platform": "linux/amd64",
+  "runtime_network": "none",
+  "cpus": 8,
+  "duration_seconds": 304.6335368,
+  "image_id": "sha256:c02bbed9c8d72e94db228681d0888f4dbe41517335a4ae2cc8b7143b163c2573",
+  "build": "docker build --no-cache --network none --platform linux/amd64",
+  "declared_inputs": 121,
+  "declared_inputs_verified": true,
+  "comparison": {
+    "windows": "a-v14-five-20261217T104830936330Z",
+    "linux": "a-v14-five-20261220T204005279491Z",
+    "paths": 40,
+    "max_abs_difference": {
+      "weights": 0.0,
+      "equity_usd": 0.0,
+      "quantity": 0.0,
+      "stats": 0.0
+    }
+  }
+}

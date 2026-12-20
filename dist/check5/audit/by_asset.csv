@@ -1,0 +1,14 @@
+scope,asset,rows,price_fail,volume_missing,volume_flag
+legacy,EEM,1254,0,0,6
+legacy,EFA,1254,0,0,3
+legacy,HYG,1254,0,1,10
+legacy,SLV,1254,1,1,4
+legacy,TLT,1254,0,0,3
+legacy,VNQ,1254,0,0,1
+legacy,XLE,1254,0,0,3
+primary,GLD,1254,1,1,3
+primary,IEF,1254,0,0,2
+primary,LQD,1254,0,1,5
+primary,PDBC,1254,0,0,0
+primary,SPY,1254,1,1,1
+primary,TIP,1254,0,0,3

@@ -1,0 +1,17 @@
+{
+  "main": {
+    "sharpe": 1.2449481414736459,
+    "cagr": 0.04653361863606986,
+    "mdd": 0.029438788468294175,
+    "turnover": 33.38438250008842,
+    "mean_exposure": 0.3313766192503979,
+    "fills": 547
+  },
+  "generated": 40,
+  "valid": 1,
+  "count_ge_main": 0,
+  "p_value": 0.5,
+  "valid_sharpe_mean": 0.4714691416216318,
+  "valid_sharpe_median": 0.4714691416216318,
+  "valid_sharpe_max": 0.4714691416216318
+}

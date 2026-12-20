@@ -1,0 +1,4 @@
+ablation,observed_diff_ann,lower5_ann,p_value,ablation_sharpe,ablation_cagr,ablation_mdd,holm_threshold,holm_reject
+ablation_no_gate,0.00888699,-0.00907066,0.0837916,1.08917,0.037381,0.0294388,0.0166667,False
+ablation_pool_equal,-0.00261484,-0.0182579,0.588641,1.10145,0.0489654,0.0435851,0.025,False
+ablation_equal_alloc,-0.0276381,-0.0192568,0.991001,1.43796,0.0751802,0.0399163,0.05,False

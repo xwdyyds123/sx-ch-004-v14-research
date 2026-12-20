@@ -1,0 +1,16 @@
+T01 & 均线相对位置 & mean10(C)/mean50(C)-1\\
+T02 & 历史区间突破 & I(C>max20(H)[-1])-I(C<min20(L)[-1])\\
+T03 & 有向路径效率 & sum20(r)/sum20(abs(r))\\
+T04 & 线性趋势强度 & corr60(log(C),时间序号)\\
+X01 & 中期相对强弱 & rank(C/C[-120]-1)\\
+X02 & 下行风险调整强弱 & rank((C/C[-60]-1)/down60)\\
+X03 & 距近期高点 & rank(C/max60(C))\\
+X04 & 相对稳定度 & rank(-sd60(r))\\
+F01 & 单日资金费反向 & -fund\\
+F02 & 异常资金费反向 & (mean30(fund)[-1]-fund)/sd30(fund)[-1]\\
+F03 & 成交相对标记价偏差 & -gap\\
+F04 & 拥挤与价格方向 & -sign(fund)*I(sign(fund)=sign(C/C[-5]-1))*abs(fund)\\
+A01 & 同伴市场宽度 & peerMean(sign(C/C[-20]-1))\\
+A02 & 同伴分歧度 & peerSd(r)\\
+A03 & 同伴相关度 & abs(corr60(r,peerMean(r)))\\
+A04 & 同伴短期领先 & peerMean(r)\\

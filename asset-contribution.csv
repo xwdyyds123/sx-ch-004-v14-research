@@ -1,0 +1,16 @@
+asset,book,profit,share_of_positive
+SPY,etf,304.722,0.202693
+IEF,etf,-31.6142,0
+TIP,etf,15.7091,0.0104493
+LQD,etf,-5.50801,0
+GLD,etf,710.132,0.472361
+PDBC,etf,208.497,0.138687
+VNQ,etf,0,0
+EEM,etf,0,0
+EFA,etf,0,0
+HYG,etf,0,0
+XLE,etf,0,0
+TLT,etf,0,0
+SLV,etf,0,0
+BTCUSDT,perp,181.821,0.120942
+ETHUSDT,perp,82.4869,0.0548681

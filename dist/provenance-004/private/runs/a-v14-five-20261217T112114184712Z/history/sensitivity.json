@@ -1,0 +1,44 @@
+{
+  "all_nonconstant": {
+    "T": 1096,
+    "sr_daily": 0.09038178908506125,
+    "sr_annualized": 1.7267416559372804,
+    "skew": 0.5062115604436673,
+    "kurtosis_raw": 18.88448761916468,
+    "trial_count_raw": 834,
+    "trial_sharpe_variance_daily": 0.0007429606042934228,
+    "sr0_raw": 0.08730894864970887,
+    "dsr_raw": 0.5406832373599363,
+    "effective_trials": 2.5093859913252192,
+    "sr0_effective": 0.019501867614965866,
+    "dsr_effective": 0.9907727379487419
+  },
+  "distinct_paths": {
+    "T": 1096,
+    "sr_daily": 0.09038178908506125,
+    "sr_annualized": 1.7267416559372804,
+    "skew": 0.5062115604436673,
+    "kurtosis_raw": 18.88448761916468,
+    "trial_count_raw": 622,
+    "trial_sharpe_variance_daily": 0.0006117013398493081,
+    "sr0_raw": 0.07710554557380506,
+    "dsr_raw": 0.67052472265758,
+    "effective_trials": 2.0516097274429836,
+    "sr0_effective": 0.013434964086707912,
+    "dsr_effective": 0.9947371250541761
+  },
+  "review_batch": {
+    "T": 1096,
+    "sr_daily": 0.09038178908506125,
+    "sr_annualized": 1.7267416559372804,
+    "skew": 0.5062115604436673,
+    "kurtosis_raw": 18.88448761916468,
+    "trial_count_raw": 15,
+    "trial_sharpe_variance_daily": 0.000595464811352502,
+    "sr0_raw": 0.04320848229983558,
+    "dsr_raw": 0.9415891427302836,
+    "effective_trials": 2.6705654154326237,
+    "sr0_effective": 0.018661830823992098,
+    "dsr_effective": 0.9914440993029012
+  }
+}

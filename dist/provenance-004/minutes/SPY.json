@@ -1,0 +1,8 @@
+{
+  "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/eff0dac55d843b3b83caec819efa213021a3e3e5/data/stocks/1m/S/SPY.parquet",
+  "revision": "eff0dac55d843b3b83caec819efa213021a3e3e5",
+  "utc": "2026-12-17T17:59:02.511848+00:00",
+  "sha256": "267e48ab348dcf71003d73247e7ac692c5c73fab176db9bd2248cdd16f0a2f2a",
+  "bytes": 16801053,
+  "scope": "internal research only; origin and further rights unverified"
+}

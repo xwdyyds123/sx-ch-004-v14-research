@@ -1,0 +1,6 @@
+{'seed': 20260917, 'generated': 1000, 'valid': 421, 'ge': 24, 'p': 0.05924170616113744, 'passed': False, 'main_sharpe': np.float64(1.2449481414736638), 'main_turnover': 33.38373438757958, 'main_exposure': 0.3313766192503982}
+{'seed': 20260918, 'generated': 1000, 'valid': 401, 'ge': 18, 'p': 0.0472636815920398, 'passed': True, 'main_sharpe': np.float64(1.2449481414736638), 'main_turnover': 33.38373438757958, 'main_exposure': 0.3313766192503982}
+{'seed': 20260919, 'generated': 1000, 'valid': 417, 'ge': 29, 'p': 0.07177033492822966, 'passed': False, 'main_sharpe': np.float64(1.2449481414736638), 'main_turnover': 33.38373438757958, 'main_exposure': 0.3313766192503982}
+{'seed': 20260920, 'generated': 1000, 'valid': 428, 'ge': 26, 'p': 0.06293706293706294, 'passed': False, 'main_sharpe': np.float64(1.2449481414736638), 'main_turnover': 33.38373438757958, 'main_exposure': 0.3313766192503982}
+{'seed': 20260921, 'generated': 1000, 'valid': 398, 'ge': 32, 'p': 0.08270676691729323, 'passed': False, 'main_sharpe': np.float64(1.2449481414736638), 'main_turnover': 33.38373438757958, 'main_exposure': 0.3313766192503982}
+{'seed': 20260922, 'generated': 1000, 'valid': 389, 'ge': 26, 'p': 0.06923076923076923, 'passed': False, 'main_sharpe': np.float64(1.2449481414736638), 'main_turnover': 33.38373438757958, 'main_exposure': 0.3313766192503982}

@@ -1,0 +1,3 @@
+https://fapi.binance.com/fapi/v1/markPriceKlines?symbol=ETHUSDT&interval=15m&startTime=1664668800000&endTime=1664755199999&limit=1500
+ee0d84eb3677468f3c0053f5f9c3387228650335081e3054090ca3198df076de
+2026-12-15T14:26:03.942876+00:00

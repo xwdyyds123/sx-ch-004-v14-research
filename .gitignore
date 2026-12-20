@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+*.log
+.env
+dist/offline-*/
+dist/docker-validation-input/
+dist/build-*/

@@ -1,0 +1,118 @@
+{
+  "reviewed_local": "2026-12-18",
+  "sec_filing_series_class": {
+    "IEF": [
+      "https://www.sec.gov/Archives/edgar/data/1100663/000119312526287945/0001193125-26-287945-index.html",
+      "S000004358",
+      "C000012088"
+    ],
+    "TIP": [
+      "https://www.sec.gov/Archives/edgar/data/1100663/000141036826102917/0001410368-26-102917-index.htm",
+      "S000004363",
+      "C000012093"
+    ],
+    "LQD": [
+      "https://www.sec.gov/Archives/edgar/data/1100663/000141036826108086/0001410368-26-108086-index.htm",
+      "S000004361",
+      "C000012091"
+    ],
+    "PDBC": [
+      "https://www.sec.gov/Archives/edgar/data/1595386/000159538626000004/0001595386-26-000004-index.html",
+      "S000044509",
+      "C000138493"
+    ],
+    "XLV": [
+      "https://www.sec.gov/Archives/edgar/data/1064641/000141036826129002/0001410368-26-129002-index.htm",
+      "S000006412",
+      "C000017598"
+    ],
+    "XLU": [
+      "https://www.sec.gov/Archives/edgar/data/1064641/000141036826129002/0001410368-26-129002-index.htm",
+      "S000006416",
+      "C000017602"
+    ],
+    "AGG": [
+      "https://www.sec.gov/Archives/edgar/data/1100663/000141036826108090/0001410368-26-108090-index.htm",
+      "S000004362",
+      "C000012092"
+    ],
+    "EWJ": [
+      "https://www.sec.gov/Archives/edgar/data/930667/000119312525336645/0001193125-25-336645-index.htm",
+      "S000004249",
+      "C000011953"
+    ],
+    "IXC": [
+      "https://www.sec.gov/Archives/edgar/data/1100663/000100472626000816/0001004726-26-000816-index.htm",
+      "S000004359",
+      "C000012089"
+    ],
+    "EMB": [
+      "https://www.sec.gov/Archives/edgar/data/1100663/000141036826099861/0001410368-26-099861-index.htm",
+      "S000019798",
+      "C000055529"
+    ],
+    "IWM": [
+      "https://www.sec.gov/Archives/edgar/data/1100663/000207169126004226/0002071691-26-004226-index.html",
+      "S000004344",
+      "C000012074"
+    ],
+    "IYR": [
+      "https://www.sec.gov/Archives/edgar/data/1100663/000100472626011089/0001004726-26-011089-index.htm",
+      "S000004328",
+      "C000012058"
+    ],
+    "DBC": [
+      "https://www.sec.gov/Archives/edgar/data/1328237/0001193125-26-083563-index.html",
+      "",
+      ""
+    ],
+    "SPY": [
+      "https://www.sec.gov/Archives/edgar/data/884394/000119312526022775/d77353d497.htm",
+      "",
+      ""
+    ],
+    "GLD": [
+      "https://www.sec.gov/Archives/edgar/data/1222333/000143774925036305/gld20250930_10k.htm",
+      "",
+      ""
+    ]
+  },
+  "issuer_page_inception_listing_exchange": {
+    "SPY": [
+      "https://www.ssga.com/us/en/institutional/etfs/state-street-spdr-sp-500-etf-trust-spy",
+      "1993-01-22",
+      "1993-01-22",
+      "NYSE Arca"
+    ],
+    "GLD": [
+      "https://www.ssga.com/us/en/individual/etfs/spdr-gold-shares-gld",
+      "2004-11-18",
+      "2004-11-18",
+      "NYSE Arca"
+    ],
+    "XLV": [
+      "https://www.ssga.com/us/en/intermediary/etfs/state-street-health-care-select-sector-spdr-etf-xlv",
+      "1998-12-16",
+      "1998-12-22",
+      "NYSE Arca"
+    ],
+    "XLU": [
+      "https://www.ssga.com/us/en/institutional/etfs/state-street-utilities-select-sector-spdr-etf-xlu",
+      "1998-12-16",
+      "1998-12-22",
+      "NYSE Arca"
+    ],
+    "PDBC": [
+      "https://www.invesco.com/content/dam/invesco/us/en/product-documents/etf/fact-sheet/pdbc-invesco-optimum-yield-diversified-commodity-strategy-no-k-1-etf-fact-sheet.pdf#page=1",
+      "2014-11-07",
+      "",
+      "NASDAQ"
+    ],
+    "DBC": [
+      "https://www.invesco.com/us/en/financial-products/etfs/invesco-db-commodity-index-tracking-fund.html",
+      "2006-02-03",
+      "",
+      "NYSE Arca"
+    ]
+  }
+}

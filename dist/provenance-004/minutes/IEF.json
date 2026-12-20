@@ -1,0 +1,8 @@
+{
+  "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/eff0dac55d843b3b83caec819efa213021a3e3e5/data/stocks/1m/I/IEF.parquet",
+  "revision": "eff0dac55d843b3b83caec819efa213021a3e3e5",
+  "utc": "2026-12-17T17:58:59.377301+00:00",
+  "sha256": "827c39195f8dd542be969f93c1c76a70a789cf92c9d31ad0237eb1bb765d3c06",
+  "bytes": 12913649,
+  "scope": "internal research only; origin and further rights unverified"
+}

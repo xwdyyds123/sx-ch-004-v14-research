@@ -1,0 +1,239 @@
+% !TEX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage[UTF8,fontset=none]{ctex}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,booktabs,array,tabularx,graphicx,fancyhdr}
+\usepackage{refcount}
+\usepackage{hyperref}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}[BoldFont=SimHei]
+\setCJKmonofont{SimSun}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setmonofont{Consolas}
+\hypersetup{unicode,hidelinks,bookmarksnumbered,pdftitle={基于公开经典策略池的跨资产策略筛选与动态组合研究},pdfsubject={SX-CH-004 原版 V14 · 历史模拟}}
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\running}{跨资产策略筛选与动态组合研究}
+\fancyhead[L]{\small\hyperlink{page.3}{SX-CH-004}\quad\hyperlink{page.4}{V14}}
+\fancyhead[R]{\small\running}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength\parindent{2em}
+\setlength\parskip{4pt}
+\linespread{1.44}
+\setlength\emergencystretch{2em}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\newcommand{\unit}[3]{\clearpage\def\chapnum{#1}\def\chapname{#2}\renewcommand{\running}{\ifnum#1=16 附录\else 第 #1 章\fi\quad #2}\pdfbookmark[1]{#3 #2}{c#1}\label{c#3}}
+\newcommand{\leaf}[3]{\clearpage\pdfbookmark[2]{#2 #3}{p#1}\label{p#1}
+{\noindent\bfseries\fontsize{16}{22}\selectfont #2\quad #3\par}\vspace{1.5mm}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\noindent\bfseries\fontsize{12}{16}\selectfont #1\par}\nopagebreak}
+\newcommand{\note}[1]{\par{\noindent\small 注\quad #1\par}}
+\newcommand{\evidref}[1]{\par\vfill\noindent\rule{.27\linewidth}{.4pt}\par{\footnotesize\noindent 资料来源\quad #1\par}}
+\newcommand{\call}[2]{\par\addvspace{5pt}\noindent\textbf{#1}\quad #2\par}
+\newcommand{\fig}[3]{\par\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.96\linewidth]{figs/#1.pdf}\par
+{\small\bfseries #2\par}
+{\small\raggedright 注\quad #3\par}\end{minipage}\par}
+\newcommand{\tname}[1]{\par\addvspace{6pt}{\centering\small\bfseries #1\par}\nopagebreak}
+\newenvironment{tbl}[1]{\par\noindent\begingroup\small\renewcommand{\arraystretch}{1.18}\setlength\tabcolsep{4pt}\tabularx{\linewidth}{#1}\toprule}{\bottomrule\endtabularx\endgroup\par}
+\newenvironment{spread}[1]{\par\noindent\begingroup\small\renewcommand{\arraystretch}{1.18}\setlength\tabcolsep{4pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l#1@{}}\toprule}{\bottomrule\end{tabular*}\endgroup\par}
+\newcommand{\nn}[1]{\textbf{#1}}
+\newcommand{\pos}[1]{\textbf{#1}}
+\newcommand{\ctitle}[2]{\par\addvspace{10pt}\noindent\hyperlink{page.\getpagerefnumber{c#1}}{\bfseries #2\hfill\pageref*{c#1}}\par}
+\newcommand{\centry}[3]{\par\noindent\hyperlink{page.\getpagerefnumber{p#1}}{\hspace{1em}#2\quad #3\enspace\dotfill\enspace\pageref*{p#1}}\par}
+\makeatletter\let\rowinput\@@input\makeatother
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{题名与摘要}{abstract}
+\noindent{\small SX-CH-004 \quad 公开经典策略池稳健高夏普 Alpha 挖掘\hfill 研究论文\quad V14}\par
+\vspace{11mm}
+{\centering\linespread{1.04}\fontsize{22}{32}\selectfont\bfseries
+基于公开经典策略池的\\跨资产策略筛选与动态组合研究\par}
+\vspace{2mm}
+{\centering\large 美国 ETF 与加密货币永续合约的实证分析\par}
+\vspace{4mm}
+{\centering 2026 年 12 月 17 日\par}
+\vspace{9mm}
+\begin{quote}
+\setlength\parindent{2em}
+\setlength\parskip{5pt}
+\noindent\textbf{摘\quad 要}\quad 本文考察在交易成本与账户约束下，逐月筛选公开交易策略能否相对于全池等权配置创造净收益增量。以六只美国上市 ETF 和两种加密货币永续合约为研究对象，在四个策略家族的 20 个配置中，使用此前 24 个月的交易结果评分，采用两月确认和弱信号裁剪。家族预算结合等权与活跃日逆波动权重，永续目标另叠加每五日更新的短期反转信号。两个账户独立结算，换月保留持仓和交收状态。
+
+2023 年 12 月至 2026 年 11 月，候选组合的历史模拟年化净收益为 10.65\%，净 Sharpe 为 1.7267，按可观察估值事件计算的最大回撤为 4.59\%。相对逐月强基线，净 Sharpe 提高 1.133。采用配对循环块重采样，年化平均日收益差的单侧 95\% 下限为 1.036 个百分点。保留相同反转信号后，筛选相对于全池等权的收益增量通过 Holm 校正。
+
+结果对反转信号的起算日敏感。在更新周期不变的情况下，将起点推迟一天，组合净 Sharpe 降至 0.292。研究过程已接触全部评价期数据，现有证据不足以将原路径的优势外推至其他日历或未来市场。
+\par\medskip
+\noindent\textbf{关键词}\quad 策略筛选　跨资产配置　短期反转　交易成本　过拟合检验
+\end{quote}
+\vfill
+\noindent\rule{.27\linewidth}{.4pt}\par
+{\footnotesize\noindent 研究说明\quad 本文采用V14 五时段退出版本的历史模拟结果，尚待独立复现、正式评审与前瞻验证。研究范围、公开来源及 AI 使用说明见附录。\par}
+
+\clearpage
+\pdfbookmark[1]{主要实证结果}{results}
+{\centering\bfseries\Large 主要实证结果\par}\medskip
+本节汇总候选组合在 36 个月评价窗口内的六项历史指标与主要检验结果。全部结果均在相同的账户、成本与风控约束下计算。
+
+\tname{表 1\quad 六项历史指标与门槛}
+\begin{spread}{rrl}
+指标 & 实测 & A 级门槛 & 结果\\\midrule
+年化净 Sharpe & 1.7267 & $\ge1.2$ & 达标 \\
+年化净 CAGR & 10.65\% & $>6\%$ & 达标 \\
+最大回撤（事件 / 日末） & 4.59\% / 4.00\% & $\le5\%$ & 达标 \\
+Calmar（事件） & 2.3206 & $\ge1$ & 达标 \\
+正收益月份 & 77.78\%（28/36） & $\ge55\%$ & 达标 \\
+最大正月占比 & 9.37\% & $\le40\%$ & 达标 \\
+\end{spread}
+\note{六项指标全部达到 A 级门槛。其中年化净 CAGR、Calmar、正收益月份与最大正月占比同时达到 S 级门槛（分别要求 $>8\%$、$\ge2$、$\ge65\%$、$\le30\%$）。}
+\fig{design}{图 1\quad 研究设计与可核验证据链}{上排为从公开数据到执行账本的决策流程；下排为流程输出对应的四类可核验证据。次月仅用已成熟数据滚动更新。}
+
+\tname{表 2\quad 主要检验与通过情况}
+\footnotesize\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr}
+\toprule
+检验 & 结果 & 判定\\\midrule
+主增量（逐月 B*） & $\Delta$Sharpe $+1.133$；20 日下限 $+1.036$pp；18/18 为正 & 通过 \\
+核心消融（Holm） & 去筛选 0.0207 过；去自适应 0.1708、去确认 0.0512 & 一项通过 \\
+零假设与同换手 & Null 0/100；$p=0.0099$；同换手 $p=0.0038$--$0.0116$ & 通过 \\
+成本 · 延迟 · 容量 & 2 倍成本 7.83\%；延迟 9.63\%；3 万档无余仓 & 通过 \\
+参数邻域 · 年度组 & 28/28 增量与净收益为正；3/3 年度组盈利 & 通过 \\
+集中度 · 账本 · 迁移 & 6/8 资产正贡献；账本差 $2.44{\times}10^{-10}$；迁移正 & 通过 \\
+DSR（敏感性） & 本轮 0.942；恢复 0.541；归并 0.671 & 披露 \\\bottomrule
+\end{tabular*}
+\normalsize
+\note{主种子为 20260917。主增量和消融采用 20 日循环块。全部数字取自主档净值、配对检验与容量结果，出处见附录 J。}
+
+\clearpage\pdfbookmark[1]{目录}{dir0}
+{\centering\Large\bfseries 目　录\par}\vspace{5mm}
+\noindent\begin{minipage}[t]{.478\linewidth}
+\linespread{1.28}\small\setlength\parskip{3pt}
+\ctitle{1}{1\quad 研究背景与研究框架}
+\centry{01.1}{1.1}{研究假设}
+\centry{01.2}{1.2}{验证窗口}
+\centry{01.3}{1.3}{判断顺序}
+\ctitle{2}{2\quad 研究市场与数据工程}
+\centry{02.1}{2.1}{资产与账户}
+\centry{02.2}{2.2}{价格口径}
+\centry{02.3}{2.3}{交易时钟}
+\centry{02.4}{2.4}{价格异常}
+\ctitle{3}{3\quad 公开经典策略池构建}
+\centry{03.1}{3.1}{配置总表}
+\centry{03.2}{3.2}{时间序列动量}
+\centry{03.3}{3.3}{短期反转}
+\centry{03.4}{3.4}{相对强弱}
+\centry{03.5}{3.5}{月界效应}
+\centry{03.6}{3.6}{家族互补性}
+\ctitle{4}{4\quad Alpha 因子挖掘与实证研究}
+\centry{04.1}{4.1}{因子库}
+\centry{04.2}{4.2}{标签成熟}
+\centry{04.3}{4.3}{方向与稳定性}
+\centry{04.4}{4.4}{预测期限}
+\centry{04.5}{4.5}{冗余检验}
+\centry{04.6}{4.6}{组合叠加}
+\centry{04.7}{4.7}{R12}
+\end{minipage}%
+\hfill\begin{minipage}[t]{.478\linewidth}
+\linespread{1.28}\small\setlength\parskip{3pt}
+\ctitle{5}{5\quad 动态策略筛选与组合构建}
+\centry{05.1}{5.1}{月度评分}
+\centry{05.2}{5.2}{入选变化}
+\centry{05.3}{5.3}{权重合成}
+\centry{05.4}{5.4}{案例一·赢家落选}
+\centry{05.5}{5.5}{案例二·零成交}
+\ctitle{6}{6\quad 风险管理与交易执行}
+\centry{06.1}{6.1}{账户时序}
+\centry{06.2}{6.2}{波动预测}
+\centry{06.3}{6.3}{敞口约束}
+\centry{06.4}{6.4}{交易与持仓费用}
+\centry{06.5}{6.5}{停机与恢复}
+\ctitle{7}{7\quad 历史回测与投资绩效}
+\centry{07.1}{7.1}{六项结果}
+\centry{07.2}{7.2}{年度与月度}
+\centry{07.3}{7.3}{回撤与连亏}
+\centry{07.4}{7.4}{资产贡献}
+\centry{07.5}{7.5}{永续多空}
+\centry{07.6}{7.6}{市场状态}
+\ctitle{8}{8\quad 强基线比较与净增量验证}
+\centry{08.1}{8.1}{构建强基线}
+\centry{08.2}{8.2}{固定对照}
+\centry{08.3}{8.3}{差额来源}
+\centry{08.4}{8.4}{市场暴露}
+\centry{08.5}{8.5}{配对检验}
+\end{minipage}\par
+
+\clearpage\pdfbookmark[1]{目录（续）}{dir8}
+{\centering\Large\bfseries 目　录（续）\par}\vspace{5mm}
+\noindent\begin{minipage}[t]{.478\linewidth}
+\linespread{1.28}\small\setlength\parskip{3pt}
+\ctitle{9}{9\quad 核心机制消融实验}
+\centry{09.1}{9.1}{三项对照}
+\centry{09.2}{9.2}{多重校正}
+\centry{09.3}{9.3}{市场状态}
+\centry{09.4}{9.4}{移除反转}
+\ctitle{10}{10\quad 过拟合风险与统计可靠性}
+\centry{10.1}{10.1}{搜索台账}
+\centry{10.2}{10.2}{试验数敏感性}
+\centry{10.3}{10.3}{DSR复算}
+\centry{10.4}{10.4}{随机校准}
+\ctitle{11}{11\quad 稳健性与反事实验证}
+\centry{11.1}{11.1}{参数邻域}
+\centry{11.2}{11.2}{起算日偏移}
+\centry{11.3}{11.3}{盈利集中区间}
+\centry{11.4}{11.4}{取消黄金与更换资产池}
+\ctitle{12}{12\quad 交易容量与应用边界}
+\centry{12.1}{12.1}{延迟与容量}
+\centry{12.2}{12.2}{多档成本压力}
+\centry{12.3}{12.3}{期末资金与退出}
+\ctitle{13}{13\quad 工程实现与独立复现}
+\centry{13.1}{13.1}{本机验证}
+\centry{13.2}{13.2}{逐笔对账与独立复现}
+\ctitle{14}{14\quad 模拟运行与失效管理}
+\centry{14.1}{14.1}{事前决策与订单回报}
+\centry{14.2}{14.2}{停机、恢复与前瞻}
+\end{minipage}%
+\hfill\begin{minipage}[t]{.478\linewidth}
+\linespread{1.28}\small\setlength\parskip{3pt}
+\ctitle{15}{15\quad 研究结论与局限性}
+\centry{15.1}{15.1}{五个研究判断}
+\centry{15.2}{15.2}{A级认证缺口}
+\ctitle{附录}{附录\quad 参考文献与证据索引}
+\centry{16.1}{A}{文献依据}
+\centry{16.2}{B}{参数与指标}
+\centry{16.3}{C.1}{因子定义（一）}
+\centry{16.4}{C.2}{因子定义（二）}
+\centry{16.5}{C.3}{ETF 诊断（一）}
+\centry{16.6}{C.4}{ETF 诊断（二）}
+\centry{16.7}{C.5}{永续诊断（一）}
+\centry{16.8}{C.6}{永续诊断（二）}
+\centry{16.9}{D}{台账与 DSR}
+\centry{16.10}{E.1}{选策（一）}
+\centry{16.11}{E.2}{选策（二）}
+\centry{16.12}{F.1}{月收益（一）}
+\centry{16.13}{F.2}{月收益（二）}
+\centry{16.14}{F.3}{月收益（三）}
+\centry{16.15}{G}{数据核查}
+\centry{16.16}{H.1}{参数扰动（一）}
+\centry{16.17}{H.2}{参数扰动（二）}
+\centry{16.18}{I}{AI 辅助与研究边界}
+\centry{16.19}{J}{证据索引}
+\end{minipage}\par
+\input{chapters/01.tex}
+\input{chapters/02.tex}
+\input{chapters/03.tex}
+\input{chapters/04.tex}
+\input{chapters/05.tex}
+\input{chapters/06.tex}
+\input{chapters/07.tex}
+\input{chapters/08.tex}
+\input{chapters/09.tex}
+\input{chapters/10.tex}
+\input{chapters/11.tex}
+\input{chapters/12.tex}
+\input{chapters/13.tex}
+\input{chapters/14.tex}
+\input{chapters/15.tex}
+\input{chapters/16.tex}
+\label{end}
+\end{document}

@@ -1,0 +1,9 @@
+symbol,file,acquired,sha256,url
+IWM,v5-IWM-daily.json,2026-12-16T15:08:38.189696+00:00,dabbafc09343fa2d9c2101449e3b175d3402cbd9a7d55001342f5b5a1a94b11d,https://query1.finance.yahoo.com/v8/finance/chart/IWM?period1=1609459200&period2=1796083200&interval=1d&events=div%2Csplits%2CcapitalGains
+IWM,iwm.html,2026-12-16T15:08:39.985187+00:00,c5bdf5fdcc4b91e359546149fb44b140e47045477c3f002c1b16a03e08168c92,https://www.ishares.com/us/products/239710/IWM
+IYR,v5-IYR-daily.json,2026-12-16T15:08:42.585421+00:00,efcb3cb68f6af1faf1a3eee121df420332eb0d53c900b0fc73238501b0370f27,https://query1.finance.yahoo.com/v8/finance/chart/IYR?period1=1609459200&period2=1796083200&interval=1d&events=div%2Csplits%2CcapitalGains
+IYR,iyr.html,2026-12-16T15:08:44.106550+00:00,5f74bcb01f7ce37e73d133e8170de85eb9dcadb6593411caf13b286f9c7a4907,https://www.ishares.com/us/products/239520/IYR
+EMB,v5-EMB-daily.json,2026-12-16T15:08:57.907439+00:00,8aaa28508fe454a6176d363d563b2d0ffd9586a8a7641c029b78c548ae07726b,https://query1.finance.yahoo.com/v8/finance/chart/EMB?period1=1609459200&period2=1796083200&interval=1d&events=div%2Csplits%2CcapitalGains
+EMB,emb.html,2026-12-16T15:08:58.957961+00:00,e47abbb6a5e0bf7d150f5f9c83b3e227dde7ec49138f94baf530446c9711669a,https://www.ishares.com/us/products/239572/EMB
+IXC,v5-IXC-daily.json,2026-12-16T15:09:00.819135+00:00,cb7c2e6faca645e035220d93bc4e5206b255eb14cdf61b4c47de4815e65dfeee,https://query1.finance.yahoo.com/v8/finance/chart/IXC?period1=1609459200&period2=1796083200&interval=1d&events=div%2Csplits%2CcapitalGains
+IXC,ixc.html,2026-12-16T15:09:03.467171+00:00,22bf4d04e7da9b533f17f5aa6754904812532b44bc828d5c6ccd3163299c718d,https://www.ishares.com/us/products/239741/IXC

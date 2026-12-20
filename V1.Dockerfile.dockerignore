@@ -1,0 +1,12 @@
+*
+!*.py
+!strategy-selections.json
+!bstar-monthly.csv
+!stress-results.csv
+!null-results.csv
+!v1-requirements.txt
+!V1-protocol.md
+!v1/
+!v1/**
+!.deps/wheels/*manylinux*.whl
+!.deps/wheels/*-any.whl

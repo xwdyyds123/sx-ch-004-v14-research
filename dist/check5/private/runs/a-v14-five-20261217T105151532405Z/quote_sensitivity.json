@@ -1,0 +1,11 @@
+{
+  "sharpe": 1.7275616789415094,
+  "cagr": 0.10651080153662407,
+  "mdd": 0.0399640886637066,
+  "final": 13551.500947622753,
+  "delta_sr": 1.1275678793140207,
+  "main_rows_changed": 2,
+  "max_equity_change": 1.8800036866468872,
+  "unexplained_prices": 4,
+  "scope": "Open, close and signal price only. Keep original liquidity, high/low and corporate actions."
+}

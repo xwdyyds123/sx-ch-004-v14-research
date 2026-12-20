@@ -1,0 +1,40 @@
+{
+  "role": "priority_research_benchmark",
+  "id": "V14-EWMA-14d-fixed-R12",
+  "parent": "d5d9f51",
+  "prior": "runs/ml-risk-20261217-0343/20261216T194438806502Z",
+  "metrics": {
+    "sharpe": 1.8036872061262395,
+    "cagr": 0.10598515049483348,
+    "mdd": 0.0379568925768089,
+    "final": 13532.17946941606,
+    "event_mdd": 0.04258691003959758,
+    "trough": "2025-04-09",
+    "min_margin": 1721.2193518194613,
+    "max_single": 0.2808628112574289,
+    "max_gross": 0.8117733921636385,
+    "drift_days": 0,
+    "fills": 752.0,
+    "max_nav_diff": 2.000888343900442e-11,
+    "max_ledger_diff": 1.546140993013978e-11,
+    "cash_fx": -2.8395456726923385
+  },
+  "hashes": {
+    "ewma_r12/benchmark.py": "7a7de6f7d30bca2f512a9b129eb064ea21d32bfab48458d02d1180c5ec446377",
+    "ewma_r12/reference.csv": "746aa3fd5bcc08606e0477b49f3687cbe4579f8a5c3237b6416cd6d0fffc6172",
+    "v14/policy.py": "0b32ad67bf753ccdd34c0d8808ff7e0076e7a0441fc3af8f92af99170a245e3c",
+    "v6/policy.py": "705db221fbcf130c38c490ef0556f3a0b07c1ae893d6d91ecb2f8960f19ba60b",
+    "v8/policy.py": "417fed052f38cf3d4a820442838773ed95f6763375b3110d11f0bfec6791b58a",
+    "v2/kernel.py": "e76dd17b521171e842cc57e542544437de53a45d6633a444e1273990856daa8f",
+    "v2/audit.py": "ee0cca4e629809be5756852e31ccf4c6d237f38202acfd73713dcfeaf176d6a9",
+    "v2/study.py": "2e7e0120807e347f89c7a98d0b2f7a72effccf96ab4c699734ac661670b661d3",
+    "v2/selection.py": "ec41422f4b0b7ea580a9373280d621081240aaac087d3ee8ae413497f0143cec",
+    "v1_kernel.py": "d538b0598ca021facc3077a6113fb7fe71aa7d5543315ec51bfd18cf5a469572",
+    "v1_search.py": "d166e923345833f6bdf58a8f5c33630069678b758c1c9a04d9dedb187104a5c9",
+    "v1_baselines.py": "294458df7e73c0019acce26af9b068c2d9d39faf742c1c82e2fce3e3161d63ae",
+    "strategies.py": "96c00f247c93c9e07ee85b9405d1634c8cc7c0ffea799edc31ee259f75eea649",
+    "v3/study.py": "c13a08ddfa7a6facac22ca0d4ad9ff091f923a1adf07bd863eec2176317104f6",
+    "market.py": "f43ceab49c3bafd703467e0e3ef69836f1d46553fb55ad2157839d3e3dee157c"
+  },
+  "prior_ledger_sha256": "b9e6b77d75e4f790a187604fd582cd28a22f8f2e2fc8aa8fd1f2d2bab3bcdba6"
+}

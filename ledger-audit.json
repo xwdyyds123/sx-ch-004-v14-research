@@ -1,0 +1,11 @@
+{
+  "days": 1096,
+  "max_equity_diff_usd": 1.8189894035458565e-12,
+  "tolerance_usd": 0.01,
+  "passed": true,
+  "cash_etf_identity_diff": 8.185452315956354e-12,
+  "cash_perp_identity_diff": 4.092726157978177e-12,
+  "attribution_total": 1466.2454524042062,
+  "total_equity_change": 1463.4059067315175,
+  "attribution_residual": -2.8395456726887005
+}

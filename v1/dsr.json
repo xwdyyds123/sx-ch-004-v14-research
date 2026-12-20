@@ -1,0 +1,14 @@
+{
+  "T": 1096,
+  "sr_daily": 0.0651635639631537,
+  "sr_annualized": 1.2449481414736554,
+  "skew": -0.9677329521758813,
+  "kurtosis_raw": 15.177321896335872,
+  "trial_count_raw": 31,
+  "trial_sharpe_variance_daily": 0.0009928654292850397,
+  "sr0_raw": 0.0657569845500015,
+  "dsr_raw": 0.4924556457881447,
+  "effective_trials": 4.283577764670026,
+  "sr0_effective": 0.03454700896412368,
+  "dsr_effective": 0.8354019438846405
+}

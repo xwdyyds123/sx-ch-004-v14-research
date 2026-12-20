@@ -1,0 +1,28 @@
+{
+  "priority": "V14",
+  "scope": "SX-CH-004 A, five-session candidate, pending independent review",
+  "parent": "4295a50",
+  "archive": "runs/v14-20261216T183321Z-73d3ec76",
+  "archive_curves_sha256": "5beea53fcdddae9f6410a24f1efb798dba0930964f62aefc43cd3ccbd5bbe8bb",
+  "policy_sha256": "39609d212c992150b18a6d02a873aa5602bb857e72434d9534405a86b19ee020",
+  "command": "python -B -m v14.reproduce",
+  "comparison": "V14-EWMA-14d-half-R12",
+  "exit_sessions": 5,
+  "ablations": [
+    "no_selection",
+    "no_adaptive",
+    "no_confirm"
+  ],
+  "exit_rule": "last_five_sessions",
+  "migration": [
+    "AGG",
+    "EWJ",
+    "XLV",
+    "XLU",
+    "DBC",
+    "IWM",
+    "IYR",
+    "EMB",
+    "IXC"
+  ]
+}

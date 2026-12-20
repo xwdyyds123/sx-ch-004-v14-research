@@ -1,0 +1,8 @@
+{
+  "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/eff0dac55d843b3b83caec819efa213021a3e3e5/data/stocks/1m/T/TIP.parquet",
+  "revision": "eff0dac55d843b3b83caec819efa213021a3e3e5",
+  "utc": "2026-12-17T17:59:05.032114+00:00",
+  "sha256": "42eaf83bd5f7233fe29ecaae89336e89f69eeb8da1f7d2d5d1abc48e4b2b24ee",
+  "bytes": 12330067,
+  "scope": "internal research only; origin and further rights unverified"
+}

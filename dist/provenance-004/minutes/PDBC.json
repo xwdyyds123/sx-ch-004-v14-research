@@ -1,0 +1,8 @@
+{
+  "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/eff0dac55d843b3b83caec819efa213021a3e3e5/data/stocks/1m/P/PDBC.parquet",
+  "revision": "eff0dac55d843b3b83caec819efa213021a3e3e5",
+  "utc": "2026-12-17T17:58:52.167716+00:00",
+  "sha256": "696f0de79a62d6455761f22e054821b65e610ef9d3a9ab873c49e353922e96f3",
+  "bytes": 9749724,
+  "scope": "internal research only; origin and further rights unverified"
+}

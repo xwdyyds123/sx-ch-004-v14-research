@@ -1,0 +1,173 @@
+{
+  "stats": {
+    "net_return": -0.0289014938640636,
+    "sharpe": -0.580444224200232,
+    "mdd": 0.06192747587443215,
+    "final": 9710.985061359364,
+    "turnover": 11.346318935666497,
+    "exposure": 0.50259129682764
+  },
+  "picks": [
+    {
+      "month": "2025-12",
+      "chosen": {
+        "T": "T03",
+        "X": "X05",
+        "C": "C02"
+      },
+      "winner": "X05"
+    },
+    {
+      "month": "2026-01",
+      "chosen": {
+        "T": "T03",
+        "R": "R03",
+        "X": "X04",
+        "C": "C03"
+      },
+      "winner": "T03"
+    },
+    {
+      "month": "2026-02",
+      "chosen": {
+        "T": "T03",
+        "R": "R05",
+        "X": "X04"
+      },
+      "winner": "R05"
+    },
+    {
+      "month": "2026-03",
+      "chosen": {
+        "T": "T03",
+        "R": "R04",
+        "X": "X04",
+        "C": "C05"
+      },
+      "winner": "T03"
+    },
+    {
+      "month": "2026-04",
+      "chosen": {
+        "T": "T03",
+        "R": "R05",
+        "X": "X05",
+        "C": "C03"
+      },
+      "winner": "T03"
+    },
+    {
+      "month": "2026-05",
+      "chosen": {
+        "T": "T04",
+        "R": "R05",
+        "X": "X05"
+      },
+      "winner": "R05"
+    },
+    {
+      "month": "2026-06",
+      "chosen": {
+        "T": "T03",
+        "R": "R04",
+        "X": "X04",
+        "C": "C05"
+      },
+      "winner": "T03"
+    },
+    {
+      "month": "2026-07",
+      "chosen": {
+        "T": "T04",
+        "R": "R05",
+        "X": "X01",
+        "C": "C05"
+      },
+      "winner": "T04"
+    },
+    {
+      "month": "2026-08",
+      "chosen": {
+        "T": "T03",
+        "R": "R05",
+        "X": "X01"
+      },
+      "winner": "T03"
+    },
+    {
+      "month": "2026-09",
+      "chosen": {
+        "T": "T01",
+        "R": "R05",
+        "X": "X01",
+        "C": "C03"
+      },
+      "winner": "T01"
+    },
+    {
+      "month": "2026-10",
+      "chosen": {
+        "T": "T04",
+        "R": "R05",
+        "X": "X01",
+        "C": "C05"
+      },
+      "winner": "R05"
+    },
+    {
+      "month": "2026-11",
+      "chosen": {
+        "T": "T03",
+        "R": "R04",
+        "X": "X03"
+      },
+      "winner": "X03"
+    }
+  ],
+  "reserve": [
+    "AGG",
+    "EWJ",
+    "XLV",
+    "XLU",
+    "DBC"
+  ],
+  "test_start": "2025-12-01",
+  "test_end": "2026-11-30",
+  "manifest": [
+    {
+      "symbol": "AGG",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AGG?period1=1609459200&period2=1796083200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "sha256": "19769d0927b42a2a7ce85567b3f8c1a39005ee7cb28817a341ef0fec5754c667",
+      "fetched_utc": "2026-12-16T14:11:59.235200+00:00",
+      "bytes": 38279
+    },
+    {
+      "symbol": "EWJ",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWJ?period1=1609459200&period2=1796083200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "sha256": "54b03966c6a95f2a8d71564928f5288b894042c4aeefcf7a736ebb16c3b5cf91",
+      "fetched_utc": "2026-12-16T14:12:04.217315+00:00",
+      "bytes": 39914
+    },
+    {
+      "symbol": "XLV",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLV?period1=1609459200&period2=1796083200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "sha256": "3565ba6efe91bdb290973673f7f232d5da5f6443969de6a8a62a86b4c16c7be8",
+      "fetched_utc": "2026-12-16T14:12:07.575102+00:00",
+      "bytes": 40737
+    },
+    {
+      "symbol": "XLU",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLU?period1=1609459200&period2=1796083200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "sha256": "98bf5c0ef4fe6ef22650f4d7128b54ba885ad605187e7db787e47bbdbca82394",
+      "fetched_utc": "2026-12-16T14:12:11.004907+00:00",
+      "bytes": 40934
+    },
+    {
+      "symbol": "DBC",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=1609459200&period2=1796083200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "sha256": "6a03cbac72a14acdf305164c1ba7d6df616f9e38f5c83fc98148e9d2313fe6d1",
+      "fetched_utc": "2026-12-16T14:12:14.093363+00:00",
+      "bytes": 36248
+    }
+  ]
+}

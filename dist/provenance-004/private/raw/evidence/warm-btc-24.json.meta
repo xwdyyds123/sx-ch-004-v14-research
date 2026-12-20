@@ -1,0 +1,1 @@
+{"acquired": "2026-12-15T17:06:29.597299+00:00", "sha256": "1dbad490c4f55d722296ccd55e1599013dc7624db41f511c72a0af8dbbea20c7", "url": "https://fapi.binance.com/fapi/v1/markPriceKlines?symbol=BTCUSDT&interval=15m&startTime=1627084800000&endTime=1627430399999&limit=1500"}

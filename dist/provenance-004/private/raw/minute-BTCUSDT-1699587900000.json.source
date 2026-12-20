@@ -1,0 +1,3 @@
+https://fapi.binance.com/fapi/v1/markPriceKlines?symbol=BTCUSDT&interval=1m&startTime=1699587900000&endTime=1699588799999&limit=1500
+349983ebbec4d0ffc9223a883460c21c7a2d09ac0c56b526903cafdb58d5a8e4
+2026-12-15T14:28:43.282569+00:00

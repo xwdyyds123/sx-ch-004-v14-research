@@ -1,0 +1,72 @@
+% ---- 共享样式：V14 研究报告 / 技术说明 ----
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{caption}
+\usepackage{colortbl}
+\usepackage{makecell}
+\usepackage{siunitx}
+\usepackage{microtype}
+
+\definecolor{navy}{HTML}{1F3B73}
+\definecolor{accent}{HTML}{C0392B}
+\definecolor{lightgray}{HTML}{F4F6F8}
+\definecolor{midgray}{HTML}{6B7280}
+
+% 中文字体：正文微软雅黑，标题加粗
+\setCJKmainfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+\setmainfont{TeX Gyre Termes}
+
+% 标题样式
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy!85!black}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{navy!70!black}}{\thesubsubsection}{0.4em}{}
+\titlespacing*{\section}{0pt}{1.4ex plus .3ex}{.8ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus .2ex}{.5ex}
+
+% 页眉页脚
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{midgray} SX-CH-004 · V14 量化研究}
+\fancyhead[R]{\small\color{midgray}\leftmark}
+\fancyfoot[C]{\small\color{midgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{navy!40}\leaders\hrule height \headrulewidth\hfill}}
+
+% 表格：booktabs + 斑马纹
+\newcommand{\zebra}{\rowcolors{2}{lightgray}{white}}
+\captionsetup{font=small, labelfont={bf,color=navy}, skip=4pt}
+\captionsetup[figure]{position=below}
+
+% 提示框
+\newtcolorbox{warnbox}[1][]{enhanced,breakable,colback=accent!4,colframe=accent!70,
+  boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries\small,title={#1}}
+\newtcolorbox{notebox}[1][]{enhanced,breakable,colback=navy!4,colframe=navy!55,
+  boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries\small,title={#1}}
+
+% 行距与段落
+\linespread{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\setlength{\emergencystretch}{2.2em}
+\hbadness=10000
+
+% 目录压缩到单页
+\usepackage{tocloft}
+\setlength{\cftbeforesecskip}{2pt}
+\setlength{\cftbeforesubsecskip}{0.5pt}
+\renewcommand{\cftsecfont}{\small\bfseries}
+\renewcommand{\cftsecpagefont}{\small\bfseries}
+\renewcommand{\cftsubsecfont}{\footnotesize}
+\renewcommand{\cftsubsecpagefont}{\footnotesize}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{1.4em}
+\setlength{\cftsecnumwidth}{1.6em}
+\setlength{\cftsubsecnumwidth}{2.2em}

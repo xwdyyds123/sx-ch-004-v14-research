@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage[a4paper,top=2.5cm,bottom=2.3cm,left=2.3cm,right=2.3cm,headheight=14pt]{geometry}
+\usepackage{booktabs,longtable,array}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\graphicspath{{figs/}}
+\input{style.tex}
+\fancyhead[L]{\small\color{midgray} SX-CH-004 · 候选策略技术说明}
+\setlist{nosep}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy}
+\newcommand{\src}[1]{\texttt{\footnotesize #1}}
+\title{\vspace{-0.8cm}\color{navy}\textbf{SX-CH-004 候选策略技术说明}\\[4pt]
+\large\color{navy!75!black} 数据格式 · 执行内核 · 风控 · 账本 · 复现与校验\\[4pt]
+\normalsize\color{midgray} 本地技术说明 \quad 2026-12-17}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{notebox}[阅读指引]
+本说明与《SX-CH-004 公开经典策略池稳健高夏普 Alpha 挖掘：多资产家族轮动与永续反转增强策略研究报告》配套：研究报告给出结论与证据表，本说明给出数据结构、计算公式与复现命令。文中所有文件路径均相对于项目根目录。
+\end{notebox}
+
+\newpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+
+\section{体系结构总览}
+\begin{itemize}
+  \item \src{market.py}：UTC 日网格（\texttt{DAYS}）、\texttt{Market} 数据结构与资产子集选择（保持稳定排序），以及 \texttt{trading\_calendar()}，输出每日 session、收盘槽位、T+2/T+1 交收天数、SEC/TAF/CAT、BTC tick、最小名义额与 ETH 最小变动等。
+  \item \src{kernel.py}（内核模块）：以 Numba 编译的批处理撮合与风控内核，由所有研究与对照共用。\texttt{simulator(m, capital, cost, \dots)} 返回一个 \texttt{run(target, start, stop, trace)} 函数。
+  \item \src{policy.py}（策略模块）：包括四家族候选目标、状态机、R12 反转袖套、两月确认选择、弱信号裁剪（\texttt{TH=0.25}）、袖套合并与期末清仓；策略模块不修改内核。
+  \item \src{review.py}（复核模块）：完成主档、消融、压力/容量/参数邻域、独立账本重建与配对检验，输出到新运行目录；\src{history.py}：基于历史恢复矩阵计算 DSR 敏感性；\src{report/reproduce.py}：面向审阅者的一键复现与哈希校验入口。
+  \item 运行环境：项目 \texttt{.venv}（Python 3.14），主要依赖 \texttt{numpy}、\texttt{pandas}、\texttt{numba}、\texttt{scipy}、\texttt{scikit-learn}、\texttt{beautifulsoup4} 与 \texttt{openpyxl}；建议设置 \texttt{PYTHONUTF8=1} 与 \texttt{OPENBLAS\_NUMTHREADS=1}。
+\end{itemize}
+
+\section{数据格式（Market 数据结构）}
+\src{data/market.npz}（加载前校验 SHA256）包含以下字段：
+\begin{itemize}
+  \item \texttt{ids}：资产顺序为 (BTCUSDT, ETHUSDT, SPY, IEF, TIP, LQD, GLD, PDBC)；\texttt{kind}（0 为 ETF、1 为 BTC 永续、2 为 ETH 永续）；\texttt{equity} 标记是否为股票型 ETF。
+  \item \texttt{bars[day, asset, 13]}：依次为 OPEN、HIGH、LOW、CLOSE、VOLUME、QUOTE、PX、LIQ、DIV、PAY、SPLIT、TOTAL 与 OK。其中 PX 对 ETF 为拆股与分红复权后的收盘代理（adjclose），对永续为合约收盘；PAY 是除息日至支付日的日历天数，缺失（NaN）表示缺少支付日证据，按冻结应收处理。
+  \item \texttt{marks[day, slot(96), perp]} 为 15 分钟标记价收盘；\texttt{trades} 为合约成交价；\texttt{volumes} 为 15 分钟成交量；\texttt{funding[day, {0,32,64}, perp]} 为资金费率（分别对应 0/08/16 UTC 结算）。
+  \item \texttt{fx[day]}：USD/USDT 日汇率。\texttt{calendar[day, 11]}：SESSION、END\_SLOT、SETTLE、SEC、TAF、TAF\_CAP、CAT、BTC\_TICK、BTC\_MIN、ETH\_MIN 与 ETH\_MM。
+  \item 派生资料：\src{raw/evidence/}（分红、拆股、资金费与 SSGA 表）、\src{raw/v3/}（5 只新 ETF 日线存档，含 URL 与 SHA256）、\src{payments.csv}（459 条支付日匹配）与 \src{crosscheck.csv}（13{,}502 行价格交叉核验）。
+\end{itemize}
+
+\section{执行内核（kernel.py）}
+\subsection{开盘前估值与停机触发}
+内核逐日读取日历与 bar；若 \texttt{bar[OK]} 为 0 则跳过该资产的报价处理。拆股按比例调整持仓与价格，分红按 DIV、持仓与 \texttt{cost\_mult} 计入应收，并按 PAY 天数到期入账；若 PAY 缺失，则计入未支付应收 \texttt{pending}。每日以现金、已结应收、永续市值（按汇率折算）与 ETF 持仓之和作为权益，与前期高点 \texttt{peak} 比较：若 \texttt{d} 已超过停机截止日且回撤不低于 \texttt{halt\_dd}（默认 0.04），则令 \texttt{until = d + cooldown}（20 个自然日）。
+
+\subsection{目标生成}
+目标 \texttt{w} 来自 \texttt{target[d]}：先按 \texttt{max\_asset}$=0.28$ 截断（永续对称处理），若绝对值之和超过 \texttt{max\_gross}$=1$ 则等比缩放；若永续名义超过永续权益，则单独缩放永续部分。随后用当日协方差 \texttt{cov[d]} 计算组合方差，超过 \texttt{target\_vol}$^2$（$0.08^2$）时缩放至目标波动，再乘以风险尺度：停机期内为 0，停机结束后前 20 个自然日为 0.5，之后恢复为 1.0；停机期内目标全部置零。
+
+\subsection{订单与成交}
+\begin{itemize}
+  \item \textbf{ETF}（\texttt{SESSION}=1 日）：以昨日收盘价计算目标股数，并与当前持仓作差。非强平、已有持仓且成交额不超过总权益的 2\% 时不生成订单（漂移带）。买入总成本（价格、佣金与 CAT）若超过可用现金（扣除 10\% 储备，并除以 $1+2\%$ 缓冲），则按比例缩量并取整到整股；卖出收入计入 \texttt{pending}，按 SETTLE 天数交收。成交价以 OPEN 为基准并按 0.01 美元不利方向取整，滑点为
+  \[
+    \text{slip} = \texttt{cost\_mult}\times\frac{5 + 5\sqrt{q/(0.01\cdot \texttt{auctions}})}{10^{4}},
+  \]
+  其中 \texttt{auctions} 为前 20 日成交量中位数的 1\% 代理，单日参与量亦不超过该值。无成交或无报价时跳过并记录拒单。
+  \item \textbf{永续}（每日 00:15--00:30）：目标数量以 0.001 为最小单位，并结合 \texttt{volumes} 计算参与量；滑点为
+  \[
+    \text{slip} = \texttt{cost\_mult}\times\frac{15 + 5\sqrt{|\delta|/(0.01\cdot \texttt{volumes})}}{10^{4}},
+  \]
+  成交价按 BTC tick 或 0.01 美元 tick 向不利方向取整；手续费为成交金额的 $0.05\%\times\texttt{cost\_mult}$；若成交后保证金不足或名义低于最小额，则拒单。
+\end{itemize}
+
+\subsection{日末结算}
+资金费按 0/08/16 UTC 结算：支出乘以 \texttt{cost\_mult}，收入除以 \texttt{cost\_mult}。永续按标记价计算损益，ETF 按收盘价估值。\texttt{trace} 记录每个资产的 \texttt{qty}、\texttt{px}、\texttt{fee} 与 \texttt{target}，以及 \texttt{cash}、\texttt{pending}、\texttt{perp}、\texttt{scale}、\texttt{funding}、\texttt{exposure} 与 \texttt{nav}。日末权益需大于 0，否则记录异常；随后再次检查回撤条件（若 \texttt{d} 不小于 \texttt{until} 且回撤达到阈值，则延长停机至 \texttt{d+1+cooldown}）。
+
+\section{选策逻辑与权重公式（policy.py）}
+\begin{enumerate}
+  \item \texttt{pick}：每月对 20 个配置，用此前 24 个月（前 12 个月初始化、后 12 个月拆为 4 个 3 个月验证段）计算净 Sharpe；至少 3 段可计算且中位数大于 0 才具备资格；返回各家族最高分配置及全部得分 \texttt{scores}。
+  \item \texttt{choose}（两月确认）：现任仍为正分时，挑战者需连续 \texttt{months}$=2$ 个月排名第一才替换，否则保留现任。
+  \item \textbf{弱信号裁剪}：\texttt{core = [c for c in conf.values() if scores[c] >= TH]}，其中 \texttt{TH=0.25}；若结果为空，则保留全部 \texttt{conf.values()}。
+  \item \textbf{家族分配}：\texttt{weights = 0.4/n + 0.6*w\_active\_invvol}，由 \src{v5.selection.weights} 实现。
+  \item \textbf{R12}（\texttt{reversal} 函数，\texttt{period=5}）：永续目标为 50\% 母信号加 50\% R12；R12 的方向由前一日 z-score 的 0.2/0.8 分位决定，目标为 $\pm0.1$，自评价首日起每 5 个自然日刷新。
+  \item \textbf{期末清仓}：主档使用 \texttt{liquidate(plan, calendar, delay)}，在最后一个 ETF 交易时段将 ETF 目标置零，在最后一个 UTC 日将永续目标置零；末五时段版本由对应的清仓函数提供，仅用于容量对照。
+\end{enumerate}
+
+\section{指标定义与计算公式}
+\begin{itemize}
+  \item 日收益 $r_t = E_t/E_{t-1}-1$；年化 Sharpe $=\bar{r}/s_r\sqrt{365}$，其中 $s_r$ 为 ddof=1 的样本标准差；CAGR $=(E_T/E_0)^{365/(T-1)}-1$；日末 MDD $=\max(1-E_t/\max_{s\le t}E_s)$（事件回撤取事件估值节点上的最大跌幅）；Calmar $=\text{CAGR}/\text{MDD}$；正月比例为月净收益大于 0 的月份数除以 36；正月集中度 H 为最大正月收益占全部正月收益之和的比例。
+  \item 配对块重采样：在年度组内按 20 个自然日循环移动块抽取，重复 10{,}000 次并共享索引；统计量按 365 日年化，单侧 $p$ 值以中心化分布计算；下限取第 5 百分位；三项消融使用 Holm 逐步校正，并另报 10/40 日块与 6 个种子。
+  \item DSR：输入包括样本长度 $T$、日 Sharpe、偏度、峰度、trial Sharpe 的日方差、trial 数 $N$（及有效试验数 $N_{\text{eff}}$），按 Bailey--López de Prado 的公式计算 SR0 与 DSR。
+\end{itemize}
+
+\section{账本与独立对账}
+独立账本模块 \src{audit.py} 中的 \texttt{reconcile(m, trace, capital, cost)} 不导入撮合内核，而是依据订单与现金事件独立重建账户：处理交收、应收、手续费、合约有符号成交与标记价值、资金费与汇率，并输出 \texttt{event\_mdd}、\texttt{max\_nav\_diff}、\texttt{max\_ledger\_diff} 与 \texttt{cash\_fx}（初始 USDT 现金的汇兑差，主线约 $-2.8395$ 美元，已单独列账）。\src{review.py} 对 43 条路径完成重建，最大日权益差为 $2.33\times10^{-10}$ 美元、账本字段差为 $2.44\times10^{-10}$ 美元，均远小于 $K_0\times10^{-6}$。逐日 trace 保存在 \src{<scenario>.csv.gz}，字段包括 \texttt{qty\_<id>}、\texttt{px\_<id>}、\texttt{fee\_<id>}、\texttt{target\_<id>}、\texttt{cash}、\texttt{pending}、\texttt{perp}、\texttt{scale}、\texttt{funding}、\texttt{exposure} 与 \texttt{nav}。
+
+\section{复现步骤与校验}
+\begin{verbatim}
+python -B report/reproduce.py review          # 新建复核运行目录（约 68 秒）
+python -B report/reproduce.py history <dir>   # 生成恢复矩阵与 DSR 敏感性
+python -B report/reproduce.py verify <dir>    # 校验 hashes.json
+python -B report/reproduce.py tests           # 针对性测试（10 项）
+\end{verbatim}
+
+\textbf{复核入口}：复核运行目录中的 \src{hashes.json} 记录全部输入与输出的 SHA256；新复现目录与既有归档的 curves、paired、scenarios 哈希一致。复现需要原项目缓存（\src{data/} 与 \src{raw/}）以及 Python 依赖，不额外拷贝行情数据。
+
+\section{异常日志与数据质量记录}
+\begin{itemize}
+  \item 2026-04-20：6 个主池 ETF 的 7{,}524 条 Nasdaq 对照中有两条超出 0.011 美元容差（SPY 开收盘约 $-1.36/-1.42$ 美元，GLD 约 $-2.80/-3.84$ 美元）；当日两者无持仓、无成交，行情未被修改。
+  \item \src{payments.csv}：24 条仅来源端可见的分红、HYG 一条金额冲突、48 条沿用既有记录；\src{readiness.json} 记录 \texttt{official\_eligible=false}、\texttt{early\_closes=10} 与 \texttt{unresolved=25}。
+  \item 2024-11-29 为提前休市日：开盘时钟按纽约当地 09:30 处理（而非“收盘时间减 390 分钟”），\texttt{clock\_inputs} 负责校验 \texttt{avail}$\le$\texttt{index}$<$\texttt{execution}$<$\texttt{known}。
+  \item 一次早期复核运行因空仓对照计入 USDT 汇率、与归档相差最多 5.04 美元而中止；按归档将独立 No Trade 固定为美元本金后重跑成功，持仓账户仍按原汇率估值。
+  \item 候选策略历史最大回撤恰为 4.00\%，未实际触发停机；停机逻辑通过 \texttt{halt\_dd=0.02} 情景测试验证，风险尺度依次出现 0、0.5 与 1.0（见针对性恢复测试）。
+\end{itemize}
+
+\section{已知限制与待办}
+\begin{itemize}
+  \item 数据授权与账户权限尚未核实；缺少开盘竞价量、历史价差与盘口的一手证据；部分新 ETF 的支付日无证据，按冻结应收处理。
+  \item 尚未建立完整 trial 验证矩阵（当前仅有同窗净值恢复），正式 F0/F1 冻结包（含依赖锁、Docker 与镜像）亦未完成。
+  \item 前瞻尚未开始；独立复核（$\ge12/15$ 分）与主办方随机抽取迁移资产尚未进行。
+\end{itemize}
+\end{document}
