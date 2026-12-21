@@ -1,5 +1,7 @@
 # SX-CH-004 V14 研究复现包
 
+[AI 阅读索引（llms.txt）](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/llms.txt) · [策略源码](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/v14/policy.py) · [回测结果（CSV）](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/runs/a-v14-five-20261217T104830936330Z/scenarios.csv) · [研究报告（PDF）](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/report/%E8%AE%BA%E6%96%87%E7%89%88/%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A-A%E5%80%99%E9%80%89.pdf)
+
 本仓库公开提供原版 V14 候选的研究复现材料，包括代码、冻结结果、数据来源记录、121 项输入文件及来源归档。研究仍标记为历史候选；本仓库不表示 SX-CH-004 已通过 A 级认证。
 
 ## Docker 复现

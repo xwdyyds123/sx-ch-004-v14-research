@@ -1,0 +1,32 @@
+# SX-CH-004 V14 研究复现包
+
+> 原版 V14 五时段退出候选。2023 年 12 月至 2026 年 11 月的模拟结果，尚未获得 A 级认证。文中涉及历史研究，第三方数据的使用条件见数据与执行复核。
+
+## 研究与复现
+
+- [复现步骤和目录说明](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/README.md)
+- [五时段候选配置](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/A-priority.json)
+- [研究报告（PDF）](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/report/%E8%AE%BA%E6%96%87%E7%89%88/%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A-A%E5%80%99%E9%80%89.pdf)
+- [论文摘要与正文入口（LaTeX）](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/report/%E8%AE%BA%E6%96%87%E7%89%88/%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A.tex)
+- [行情来源、交易假设和局限](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/V14%E6%95%B0%E6%8D%AE%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%A4%8D%E6%A0%B8.md)
+- [输入文件与 SHA-256](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/v14/inputs.json)
+- [Docker 复跑对照](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/dist/docker-validation/compare.json)
+
+## 策略与执行
+
+- [策略家族和信号定义](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/strategies.py)
+- [V14 筛选与配置权重](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/v14/policy.py)
+- [R12 反转及合成](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/v6/policy.py)
+- [交易、费用与风险控制](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/v2/kernel.py)
+- [五时段退出与对照实验](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/v14/review_five.py)
+- [完整复现入口](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/v14/reproduce.py)
+
+## 同一轮历史回测结果
+
+- [主路径（name=main）、消融和压力情景](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/runs/a-v14-five-20261217T104830936330Z/scenarios.csv)
+- [年度收益](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/runs/a-v14-five-20261217T104830936330Z/annual.csv)
+- [分资产净利润](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/runs/a-v14-five-20261217T104830936330Z/assets.csv)
+- [强基线与消融的配对检验](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/runs/a-v14-five-20261217T104830936330Z/paired.csv)
+- [Null 和同换手随机对照](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/runs/a-v14-five-20261217T104830936330Z/randomized/summary.csv)
+- [DSR 敏感性](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/runs/a-v14-five-20261217T104830936330Z/history/sensitivity.json)
+- [迁移组结果](https://raw.githubusercontent.com/xwdyyds123/sx-ch-004-v14-research/main/runs/a-v14-five-20261217T104830936330Z/migration/migration.csv)
